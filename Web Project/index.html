@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brennan Family of Asheville</title>
+<style>
+  :root {
+    --snow: #f7fafc;
+    --ice: #dcecf5;
+    --frost: #b9d6e6;
+    --berry: #a3202f;
+    --pine: #1c4b38;
+    --pine-dark: #12342a;
+    --gold: #d9a441;
+    --ink: #1d2b27;
+    --muted: #55655f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ice);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+  }
+  h1, h2, h3, nav, .tag, .badge, .day {
+    font-family: "Trebuchet MS", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
+  /* Layout: fixed sidebar + scrolling content */
+  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+
+  aside {
+    background: var(--pine-dark);
+    color: #fff;
+    padding: 2.5rem 1.5rem;
+    position: sticky; top: 0; height: 100vh;
+    border-right: 10px solid transparent;
+    border-image: repeating-linear-gradient(135deg, var(--berry) 0 14px, var(--snow) 14px 28px) 1;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  aside h1 { font-size: 2rem; line-height: 1.15; margin: 0; }
+  aside .sub { color: var(--frost); margin: 0; font-size: 1rem; }
+  aside .star { color: var(--gold); font-size: 2rem; line-height: 1; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  nav a {
+    display: block; color: #fff; text-decoration: none; font-weight: 700;
+    padding: .55rem .8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.25);
+  }
+  nav a:hover { background: var(--berry); border-color: var(--berry); }
+
+  main { padding: 2.5rem 2rem 3rem; max-width: 1000px; }
+  section { margin-bottom: 3rem; }
+  h2 {
+    font-size: 1.8rem; margin: 0 0 1.2rem; color: var(--pine-dark);
+    padding-bottom: .4rem; border-bottom: 3px solid var(--berry);
+    display: inline-block;
+  }
+  h3 { font-size: 1.2rem; margin: 0; }
+
+  .grid-2 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  /* Kids: Maya and Ethan on top, Lily centered beneath them */
+  .kids-grid { grid-template-columns: repeat(2, 1fr); }
+  .kids-grid .lily { grid-column: 1 / -1; justify-self: center; width: calc(50% - .625rem); }
+  @media (max-width: 760px) {
+    .kids-grid { grid-template-columns: 1fr; }
+    .kids-grid .lily { width: 100%; }
+  }
+
+  .card {
+    background: var(--snow);
+    border-radius: 14px;
+    border-top: 6px solid var(--berry);
+    padding: 1.25rem 1.3rem 1.4rem;
+    box-shadow: 0 2px 0 var(--frost);
+  }
+  .card.green { border-top-color: var(--pine); }
+  .card.gold { border-top-color: var(--gold); }
+  .card p { margin: .5rem 0 0; }
+  .tag { color: var(--muted); font-size: .9rem; margin: .1rem 0 0; }
+  .badge {
+    display: inline-block; font-size: .75rem; font-weight: 700;
+    background: var(--pine); color: #fff;
+    padding: .15rem .6rem; border-radius: 99px; margin-top: .4rem;
+  }
+  .badge.red { background: var(--berry); }
+  .avatar {
+    width: 58px; height: 58px; border-radius: 50%; margin-bottom: .7rem;
+    display: grid; place-items: center;
+    font: 700 1.5rem "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    background: var(--berry); color: #fff; border: 3px solid var(--gold);
+  }
+  .avatar.green { background: var(--pine); }
+  .avatar.gold { background: var(--gold); color: var(--pine-dark); }
+  .card ul { margin: .6rem 0 0; padding-left: 1.1rem; }
+  .card li { margin-bottom: .35rem; }
+
+  /* Vacation: timeline layout */
+  .trip { background: var(--pine); color: #eef6f1; border-radius: 16px; padding: 1.8rem 1.6rem; }
+  .trip h2 { color: #fff; border-color: var(--gold); }
+  .trip dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.2rem; margin: 0 0 1.5rem; }
+  .trip dt { font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--gold); }
+  .trip dd { margin: 0; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 3px dotted var(--frost); }
+  .timeline li { position: relative; margin-bottom: 1.1rem; padding-left: .4rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -2.02rem; top: .45rem;
+    width: 14px; height: 14px; border-radius: 50%; background: var(--berry); border: 3px solid var(--snow);
+  }
+  .day { display: block; color: var(--gold); font-weight: 700; }
+  .best { background: var(--pine-dark); border-left: 6px solid var(--gold); padding: .9rem 1.1rem; border-radius: 8px; margin-top: 1.5rem; }
+  .best p { margin: .3rem 0 0; }
+
+  /* Christmas photo card header */
+  .photo-card {
+    background: var(--snow);
+    border: 4px solid var(--berry);
+    outline: 2px solid var(--gold); outline-offset: -12px;
+    border-radius: 6px;
+    padding: 2rem 1.5rem 1.8rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    box-shadow: 0 6px 0 var(--frost);
+  }
+  .photo-card .holly { color: var(--pine); font-size: 1.4rem; letter-spacing: .4rem; }
+  .photo-card h2 { border: 0; display: block; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--berry); margin: .3rem 0 .2rem; }
+  .photo-card .greeting { margin: 0 0 1.3rem; color: var(--muted); font-style: italic; }
+  .portrait { display: flex; justify-content: center; flex-wrap: wrap; gap: .9rem; margin-bottom: 1.2rem; }
+  .portrait figure { margin: 0; }
+  .portrait .avatar { width: 84px; height: 84px; margin: 0 auto .35rem; font-size: 2rem; border-width: 4px; }
+  .portrait figcaption { font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: .9rem; }
+  .photo-card .signoff { margin: 0; font-weight: 700; color: var(--pine-dark); }
+
+  footer { color: var(--muted); font-size: .9rem; padding-top: 1rem; border-top: 1px solid var(--frost); }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 10px solid var(--berry); padding: 1.8rem 1.25rem; }
+    nav ul { grid-template-columns: repeat(2, 1fr); }
+    main { padding: 1.75rem 1.1rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="star" aria-hidden="true">&#10052;</div>
+    <h1>The Brennan Family</h1>
+    <p class="sub">Five people, two pets, and one very full calendar in Asheville, North Carolina.</p>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#parents">Mom &amp; Dad</a></li>
+        <li><a href="#kids">The kids</a></li>
+        <li><a href="#pets">Pets</a></li>
+        <li><a href="#traditions">Holiday traditions</a></li>
+        <li><a href="#vacation">Last vacation</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+
+    <header class="photo-card">
+      <div class="holly" aria-hidden="true">&#10052; &#10052; &#10052;</div>
+      <h2>Merry Christmas from the Brennans!</h2>
+      <p class="greeting">Wishing you warmth, snow days, and plenty of cookies this holiday season.</p>
+      <div class="portrait">
+        <figure><div class="avatar green" aria-hidden="true">D</div><figcaption>Daniel</figcaption></figure>
+        <figure><div class="avatar" aria-hidden="true">P</div><figcaption>Priya</figcaption></figure>
+        <figure><div class="avatar gold" aria-hidden="true">M</div><figcaption>Maya</figcaption></figure>
+        <figure><div class="avatar green" aria-hidden="true">E</div><figcaption>Ethan</figcaption></figure>
+        <figure><div class="avatar" aria-hidden="true">L</div><figcaption>Lily</figcaption></figure>
+      </div>
+      <p class="signoff">With love from Asheville, North Carolina &mdash; Biscuit and Professor Whiskers send their best, too.</p>
+    </header>
+
+    <section id="parents">
+      <h2>Mom &amp; Dad</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div class="avatar" aria-hidden="true">D</div>
+          <h3>Daniel Brennan</h3>
+          <p class="tag">Father, age 47</p>
+          <p>Daniel is a civil engineer for the city water department, where he helps plan repairs to aging pipes and stormwater drains. On weekends he coaches Lily's rec soccer team and tends the family's tomato garden with mixed results.</p>
+        </article>
+        <article class="card green">
+          <div class="avatar green" aria-hidden="true">P</div>
+          <h3>Priya Brennan</h3>
+          <p class="tag">Mother, age 45</p>
+          <p>Priya works part-time as a pediatric occupational therapist three days a week. On Saturdays she sells her handmade stoneware mugs and bowls at the River Arts District farmers market, a hobby that slowly took over the garage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kids">
+      <h2>The kids</h2>
+      <div class="grid-3 kids-grid">
+        <article class="card">
+          <div class="avatar" aria-hidden="true">M</div>
+          <h3>Maya</h3>
+          <p class="tag">Sophomore, Appalachian State University</p>
+          <span class="badge red">19, away at college</span>
+          <ul>
+            <li>Majors in environmental science and made the Dean's List both semesters last year.</li>
+            <li>Runs with the club cross-country team and finished 14th at the regional meet.</li>
+            <li>Works ten hours a week in the campus greenhouse, running the seedling program.</li>
+            <li>Drives home about once a month, mostly for Priya's cooking and to see Biscuit.</li>
+          </ul>
+        </article>
+        <article class="card green">
+          <div class="avatar green" aria-hidden="true">E</div>
+          <h3>Ethan</h3>
+          <p class="tag">Junior, Asheville High School</p>
+          <span class="badge">16, at home</span>
+          <ul>
+            <li>Starting goalkeeper on the varsity soccer team; he made 9 saves in the playoff win this fall.</li>
+            <li>Captain of the robotics club, whose robot placed second at the state qualifier.</li>
+            <li>Works part-time at Blue Ridge Bike Shop, fixing flats and adjusting brakes on weekends.</li>
+            <li>Is saving up for a used car and just started driving practice with Dad.</li>
+          </ul>
+        </article>
+        <article class="card gold lily">
+          <div class="avatar gold" aria-hidden="true">L</div>
+          <h3>Lily</h3>
+          <p class="tag">6th grade, Claxton Middle School</p>
+          <span class="badge">11, at home</span>
+          <ul>
+            <li>Plays cello in the school orchestra and performed her first solo at the winter concert.</li>
+            <li>Runner-up in the school spelling bee, undone by the word "rhythm."</li>
+            <li>Plays on her dad's rec soccer team, mostly on defense, and says she is "there for the snacks."</li>
+            <li>Runs a lemonade-and-friendship-bracelet stand on the front porch each summer.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="pets">
+      <h2>Family pets</h2>
+      <div class="grid-2">
+        <article class="card gold">
+          <h3>Biscuit</h3>
+          <p class="tag">Beagle mix, 7 years old</p>
+          <p>Biscuit is a loud, loyal, food-motivated beagle who thinks every walk is a treasure hunt. He sleeps on Lily's bed and howls whenever Ethan practices goalie dives in the yard.</p>
+        </article>
+        <article class="card gold">
+          <h3>Professor Whiskers</h3>
+          <p class="tag">Gray tabby cat, 4 years old</p>
+          <p>The Professor rules the living room window and watches the birds with great seriousness. He tolerates Biscuit, but only from the top of the bookshelf.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="traditions">
+      <h2>Our holiday traditions</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Picking the tree</h3>
+          <p>The first Saturday of December, we drive to a tree farm outside town. Everyone votes, Daniel measures twice, and the tree always turns out a little taller than the living room allows.</p>
+        </article>
+        <article class="card green">
+          <h3>Cookie decorating day</h3>
+          <p>Priya bakes the sugar cookies and Lily runs the icing station. Ethan makes goalie-shaped cookies, and Maya's job is quality control.</p>
+        </article>
+        <article class="card gold">
+          <h3>Christmas Eve concert</h3>
+          <p>Lily plays cello carols for the family by the fireplace while Biscuit howls along from his dog bed.</p>
+        </article>
+        <article class="card">
+          <h3>Secret Santa</h3>
+          <p>Each person draws a name and keeps a $15 limit. Priya's gifts are always handmade pottery, and Ethan's are usually bike gear.</p>
+        </article>
+        <article class="card green">
+          <h3>Stockings for the pets</h3>
+          <p>Biscuit gets a stocking full of treats, and the Professor gets a catnip mouse he will ignore until January.</p>
+        </article>
+        <article class="card gold">
+          <h3>Cinnamon roll morning</h3>
+          <p>Christmas morning starts with Daniel's cinnamon rolls, which are slightly burnt every year and eaten anyway. Presents come after breakfast, and Maya is home for it all.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vacation">
+      <div class="trip">
+        <h2>Our last family vacation</h2>
+        <dl>
+          <dt>Where</dt><dd>Acadia National Park, Bar Harbor, Maine</dd>
+          <dt>When</dt><dd>One week in July 2026</dd>
+          <dt>Stay</dt><dd>A rented cabin ten minutes from the park entrance</dd>
+          <dt>Getting there</dt><dd>Two days of driving, with Maya joining us in Portland</dd>
+        </dl>
+        <p>With Maya's summer break and Ethan's schedule lined up for once, we finally took the trip Priya had been talking about for years. Biscuit and the Professor stayed with Grandma Brennan, who sent daily photos.</p>
+
+        <ol class="timeline" style="margin-top:1.4rem">
+          <li><span class="day">Sunrise on Cadillac Mountain</span>We woke up at 3:45 a.m. to catch the first light in the country. Lily slept through most of the drive up and was wide awake for the view.</li>
+          <li><span class="day">The Beehive Trail</span>Ethan and Maya raced up the iron rungs while Daniel took photos and tried not to look down.</li>
+          <li><span class="day">Kayaking in Frenchman Bay</span>We paddled past harbor seals. Priya's kayak spun in circles for ten minutes until Maya fixed her steering.</li>
+          <li><span class="day">Tide pools at Wonderland</span>Lily found a hermit crab, three starfish, and a sea urchin, and made a field journal of all of them.</li>
+          <li><span class="day">Lobster rolls</span>We ate them four nights in a row. Ethan declared a winner at a tiny shack near the harbor.</li>
+        </ol>
+
+        <div class="best">
+          <strong>Best moment</strong>
+          <p>A rainy afternoon spent playing cards on the cabin porch while the fog rolled in. Nobody checked a phone, and Lily won every hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Kelsey Mack - Web Project</footer>
+  </main>
+
+</div>
+</body>
+</html>
